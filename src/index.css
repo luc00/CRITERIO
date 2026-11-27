@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ebf1f6;
+    color: #14324d;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes atmosphericBeam {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(-4%) scaleY(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateY(4%) scaleY(1.06);
+  }
+}
+
+.animate-beam-slow {
+  animation: atmosphericBeam 7s ease-in-out infinite;
+}
+
+.animate-beam-fast {
+  animation: atmosphericBeam 2.4s ease-in-out infinite;
+}
+
+/* Clean Markdown Typography (adapts to light & dark sections) */
+.prose-criterio {
+  font-family: var(--font-sans);
+  color: #14324d;
+  font-size: 0.96875rem;
+  line-height: 1.75;
+}
+
+.prose-criterio-dark {
+  color: #e6eef7;
+}
+
+.prose-criterio > *:first-child {
+  margin-top: 0;
+}
+
+.prose-criterio > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-criterio h1,
+.prose-criterio h2,
+.prose-criterio h3,
+.prose-criterio h4 {
+  font-family: var(--font-sans);
+  color: #0e2438;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.45em;
+  margin-bottom: 0.5em;
+}
+
+.prose-criterio-dark h1,
+.prose-criterio-dark h2,
+.prose-criterio-dark h3,
+.prose-criterio-dark h4 {
+  color: #ffffff;
+}
+
+.prose-criterio h1 { font-size: 1.375rem; }
+.prose-criterio h2 { font-size: 1.1875rem; }
+.prose-criterio h3 { font-size: 1.05rem; }
+
+.prose-criterio p {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.prose-criterio ul,
+.prose-criterio ol {
+  margin-top: 0.65em;
+  margin-bottom: 0.85em;
+  padding-left: 1.45rem;
+}
+
+.prose-criterio ul { list-style-type: disc; }
+.prose-criterio ol { list-style-type: decimal; }
+
+.prose-criterio li {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+.prose-criterio strong {
+  color: #0b1e30;
+  font-weight: 600;
+}
+
+.prose-criterio-dark strong {
+  color: #ffffff;
+}
+
+.prose-criterio hr {
+  border: 0;
+  border-top: 1px solid rgba(20, 50, 77, 0.14);
+  margin: 1.4rem 0;
+}
+
+.prose-criterio-dark hr {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.prose-criterio code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: rgba(20, 50, 77, 0.08);
+  color: #14324d;
+  padding: 0.14em 0.38em;
+  border-radius: 0.25rem;
+}
+
+.prose-criterio-dark code {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.prose-criterio pre {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  background-color: #0b1b2b;
+  color: #f1f5f9;
+  padding: 1rem 1.2rem;
+  border-radius: 0.625rem;
+  overflow-x: auto;
+  margin-top: 1.1em;
+  margin-bottom: 1.1em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.prose-criterio pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose-criterio blockquote {
+  border-top: 1px solid rgba(20, 50, 77, 0.14);
+  border-bottom: 1px solid rgba(20, 50, 77, 0.14);
+  padding: 0.75rem 0;
+  margin: 1.1rem 0;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.prose-criterio-dark blockquote {
+  border-top-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.prose-criterio table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-criterio th,
+.prose-criterio td {
+  border-bottom: 1px solid rgba(20, 50, 77, 0.14);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+.prose-criterio-dark th,
+.prose-criterio-dark td {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-beam-slow,
+  .animate-beam-fast {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

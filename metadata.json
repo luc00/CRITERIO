@@ -1,0 +1,6 @@
+{
+  "name": "Criterio — Assistente AI con Autoverifica",
+  "description": "Assistente AI autonomo con pipeline multi-step di pianificazione, verifica critica e autocorrezione per prevenire errori e allucinazioni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
